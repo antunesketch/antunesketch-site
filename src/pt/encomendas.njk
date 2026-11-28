@@ -143,5 +143,29 @@ a{color:#16130F}a:hover{color:#5A4F3E}
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",async function(){var d={title:document.title,url:location.href.split("?")[0]};if(navigator.share){try{await navigator.share(d);}catch(e){}return;}try{await navigator.clipboard.writeText(d.url);var t=b.querySelector("span"),o=t.textContent;t.textContent=b.dataset.done;setTimeout(function(){t.textContent=o},2000);}catch(e){prompt("",d.url);}});});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9881a879593a49efa133ee846a592126"}'></script><!-- End Cloudflare Web Analytics -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada" hidden style="position: fixed; inset: 0; z-index: 1000; background: rgba(22,19,15,0.92); display: none; align-items: center; justify-content: center; padding: 48px 24px; cursor: zoom-out">
+<figure style="margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<img id="lb-img" alt="" style="max-width: 92vw; max-height: 84vh; object-fit: contain; display: block; border: 2px solid #ECE5D3">
+<figcaption id="lb-cap" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #ECE5D3; text-align: center"></figcaption>
+</figure>
+<button id="lb-close" aria-label="Fechar" style="position: absolute; top: 16px; right: 20px; background: none; border: 2px solid #ECE5D3; color: #ECE5D3; font: 20px/1 'IBM Plex Mono', monospace; width: 40px; height: 40px; cursor: pointer">×</button>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),last=null;
+  function close(){lb.hidden=true;lb.style.display="none";document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('figure img, article img').forEach(function(el){
+    if(el.id==='lb-img')return;
+    el.style.cursor='zoom-in';el.tabIndex=0;
+    function open(){last=el;im.src=el.currentSrc||el.src;im.alt=el.alt;
+      var fg=el.closest('figure'),fc=fg&&fg.querySelector('figcaption');cap.textContent=fc?fc.innerText.replace(/\n+/g,' · '):el.alt;
+      lb.hidden=false;lb.style.display='flex';document.body.style.overflow='hidden';document.getElementById('lb-close').focus();}
+    el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open();});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  lb.addEventListener('click',function(e){if(e.target!==im)close();});
+  document.addEventListener('keydown',function(e){if(!lb.hidden&&e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>

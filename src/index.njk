@@ -52,14 +52,14 @@ a{color:#16130F}a:hover{color:#5A4F3E}
 <span>Illustration · Animation · Comics</span>
 <span>Tubarão, Brazil</span>
 </div>
-<h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(72px, 11vw, 168px); line-height: 0.86; letter-spacing: -0.01em; text-transform: uppercase">Imperfect<br>worlds,<br><span style="background: #C8F03C; padding: 0 10px">drawn</span><br>by hand.</h1>
+<h1 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: clamp(64px, 9.4vw, 148px); line-height: 0.86; letter-spacing: -0.01em; text-transform: uppercase">Imperfect<br>worlds,<br><span style="background: #C8F03C; padding: 0 10px">drawn</span><br>by hand.</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
 <p style="margin: 0; flex: 1 1 300px; font-size: 21px; line-height: 1.45">João Antunes Jr. draws cyborgs, bio-machines and the people who fight the system — bright, loud and a little bit horrifying. Inked by hand, colored digitally, no shortcuts.</p>
 <a href="#work" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; border: 2px solid #16130F; padding: 14px 20px; text-decoration: none">See the work ↓</a>
 </div>
 </div>
 <figure style="margin: 0; flex: 1 1 420px; max-width: 560px; display: flex; flex-direction: column; gap: 10px">
-<img src="{{ site.destaque.imagem }}" alt="{{ site.destaque.titulo }} — {{ site.destaque.descricao_en }}" style="width: 100%; height: 680px; object-fit: cover; display: block; border: 2px solid #16130F">
+<img src="{{ site.destaque.imagem }}" alt="{{ site.destaque.titulo }} — {{ site.destaque.descricao_en }}" style="width: 100%; flex: 1 1 auto; height: 0; min-height: 460px; object-fit: cover; display: block; border: 2px solid #16130F">
 <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px"><span>Fig. 01 — {{ site.destaque.titulo }}</span><span>{{ site.destaque.credito }}</span></figcaption>
 </figure>
 </section>
@@ -290,5 +290,29 @@ a{color:#16130F}a:hover{color:#5A4F3E}
 document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",async function(){var d={title:document.title,url:location.href.split("?")[0]};if(navigator.share){try{await navigator.share(d);}catch(e){}return;}try{await navigator.clipboard.writeText(d.url);var t=b.querySelector("span"),o=t.textContent;t.textContent=b.dataset.done;setTimeout(function(){t.textContent=o},2000);}catch(e){prompt("",d.url);}});});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9881a879593a49efa133ee846a592126"}'></script><!-- End Cloudflare Web Analytics -->
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden style="position: fixed; inset: 0; z-index: 1000; background: rgba(22,19,15,0.92); display: none; align-items: center; justify-content: center; padding: 48px 24px; cursor: zoom-out">
+<figure style="margin: 0; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<img id="lb-img" alt="" style="max-width: 92vw; max-height: 84vh; object-fit: contain; display: block; border: 2px solid #ECE5D3">
+<figcaption id="lb-cap" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #ECE5D3; text-align: center"></figcaption>
+</figure>
+<button id="lb-close" aria-label="Close" style="position: absolute; top: 16px; right: 20px; background: none; border: 2px solid #ECE5D3; color: #ECE5D3; font: 20px/1 'IBM Plex Mono', monospace; width: 40px; height: 40px; cursor: pointer">×</button>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'),im=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),last=null;
+  function close(){lb.hidden=true;lb.style.display="none";document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('figure img, article img').forEach(function(el){
+    if(el.id==='lb-img')return;
+    el.style.cursor='zoom-in';el.tabIndex=0;
+    function open(){last=el;im.src=el.currentSrc||el.src;im.alt=el.alt;
+      var fg=el.closest('figure'),fc=fg&&fg.querySelector('figcaption');cap.textContent=fc?fc.innerText.replace(/\n+/g,' · '):el.alt;
+      lb.hidden=false;lb.style.display='flex';document.body.style.overflow='hidden';document.getElementById('lb-close').focus();}
+    el.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open();});
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  });
+  lb.addEventListener('click',function(e){if(e.target!==im)close();});
+  document.addEventListener('keydown',function(e){if(!lb.hidden&&e.key==='Escape')close();});
+})();
+</script>
 </body>
 </html>
