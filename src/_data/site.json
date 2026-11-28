@@ -1,16 +1,35 @@
 {
+  "destaque": {
+    "imagem": "/img/97e428731c6d415ac7065bb1dc99ebc0.jpg",
+    "titulo": "Bring it on",
+    "credito": "Heavy Metal",
+    "descricao_en": "purple-and-gold cyborg firing yellow sparks",
+    "descricao_pt": "ciborgue roxo e dourado disparando faíscas amarelas"
+  },
   "galeria": [
     {
-      "imagem": "/img/0e4e2b9d185789b5ae6491c8dc5e9601.jpg",
-      "titulo": "Booting '21",
-      "descricao_en": "cyber skull ",
-      "descricao_pt": "caveira cibernética "
+      "imagem": "/img/uploads/joao-antunes-jr-antunesketch-hackervantico-wide.jpg",
+      "titulo": "The Watch",
+      "descricao_en": "A hacker over a pile of electronic devices",
+      "descricao_pt": "Um hacker sobre uma pilha de aparelhos eletrônicos"
     },
     {
       "imagem": "/img/c5426f3cce967ca407e5f866bc368919.jpg",
       "titulo": "It's a Dead End",
       "descricao_en": "long-haired cyborg woman with ",
       "descricao_pt": "mulher ciborgue de cabelo longo com "
+    },
+    {
+      "imagem": "/img/5eb8dff35fd5e1118745599835766203.jpg",
+      "titulo": "Lazarus",
+      "descricao_en": "skull-faced cyborg hanging from cables in purple and red light",
+      "descricao_pt": "ciborgue de caveira presa por cabos, luz roxa e vermelha"
+    },
+    {
+      "imagem": "/img/0e4e2b9d185789b5ae6491c8dc5e9601.jpg",
+      "titulo": "Booting '21",
+      "descricao_en": "cyber skull ",
+      "descricao_pt": "caveira cibernética "
     },
     {
       "imagem": "/img/684b5adee563cc415b8e6cb21f632456.jpg",
@@ -25,12 +44,6 @@
       "descricao_pt": "mulher de olhos elétricos em fundo roxo"
     },
     {
-      "imagem": "/img/5eb8dff35fd5e1118745599835766203.jpg",
-      "titulo": "Lazarus",
-      "descricao_en": "skull-faced cyborg hanging from cables in purple and red light",
-      "descricao_pt": "ciborgue de caveira presa por cabos, luz roxa e vermelha"
-    },
-    {
       "imagem": "/img/d6653e0a1e6968f08deb011586b76f92.jpg",
       "titulo": "Shattered Scream",
       "descricao_en": "mechanical faces breaking apart in red and blue light",
@@ -41,6 +54,12 @@
       "titulo": "Taarna",
       "descricao_en": "white-haired warrior with a sword amid green lightning",
       "descricao_pt": "guerreira de cabelo branco com espada, raios verdes"
+    },
+    {
+      "imagem": "/img/uploads/joao-antunes-jr-antunesketch-03b.webp",
+      "titulo": "Dead Orbit",
+      "descricao_en": "Ataque de uma monstruosidade espacial",
+      "descricao_pt": "Space monstrosity attack"
     }
   ],
   "exemplos_encomenda": [
@@ -69,13 +88,6 @@
       "descricao_pt": "cão ciborgue diante de um painel com o botão "
     }
   ],
-  "destaque": {
-    "imagem": "/img/97e428731c6d415ac7065bb1dc99ebc0.jpg",
-    "titulo": "Bring it on",
-    "credito": "Heavy Metal",
-    "descricao_en": "purple-and-gold cyborg firing yellow sparks",
-    "descricao_pt": "ciborgue roxo e dourado disparando faíscas amarelas"
-  },
   "originais": [
     {
       "titulo": "As the World Falls Down",
