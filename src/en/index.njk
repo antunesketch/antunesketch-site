@@ -26,6 +26,9 @@ permalink: /en/index.html
 <style>
 body{margin:0;background:#ECE5D3}
 a{color:#16130F}a:hover{color:#5A4F3E}
+.press-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px;align-items:start}
+@media (max-width:960px){.press-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.press-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
@@ -76,7 +79,7 @@ a{color:#16130F}a:hover{color:#5A4F3E}
 <h2 style="margin: 0; font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; font-size: 44px; text-transform: uppercase; line-height: 1">In print</h2>
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #C8F03C">Also featured by Heavy Metal · African Digital Art · Quo</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px; align-items: start">
+<div class="press-grid">
 <figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
 <img src="/img/CHM.jpg" alt="Cosmic Horror Monthly #66 cover, art by João Antunes Jr." style="width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block">
 <figcaption style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.6; text-transform: uppercase; letter-spacing: 0.05em"><strong style="color: #C8F03C">Cover art</strong><br>Cosmic Horror Monthly #66<br>Dec 2025</figcaption>
