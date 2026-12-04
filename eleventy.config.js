@@ -11,6 +11,8 @@ export default function (cfg) {
   cfg.addFilter("isoDate", () => new Date().toISOString().slice(0, 10));
 
   cfg.addTransform("responsive-images", function (content) {
+    // Netlify Image CDN only exists on Netlify; elsewhere (Cloudflare Pages) keep plain images.
+    if (!process.env.NETLIFY) return content;
     if (!(this.page.outputPath || "").endsWith(".html") || this.page.outputPath.includes("/admin/")) return content;
     let first = true;
     return content.replace(/<img src="(\/img\/[^"]+)"([^>]*)>/g, (m, src, rest) => {

@@ -1,4 +1,1 @@
-# Brasil -> português; resto do mundo -> inglês
-/   /pt/   302!   Country=br
-/   /en/   302!
-
+# Redirecionamento por país agora fica em functions/index.js (Cloudflare Pages)
