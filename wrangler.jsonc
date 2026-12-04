@@ -1,0 +1,10 @@
+{
+  "name": "antunesketch-site",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.js",
+  "assets": {
+    "directory": "./_site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/"]
+  }
+}
